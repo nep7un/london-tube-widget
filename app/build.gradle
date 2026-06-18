@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { stream ->
+        localProperties.load(stream)
+    }
+}
+
+android {
+    namespace "com.example.tubewidget"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.tubewidget"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "TFL_API_KEY", "\"${localProperties.getProperty("tfl.apiKey", "")}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    testOptions {
+        unitTests.all {
+            systemProperty "RUN_WIDGET_SCREENSHOT", System.getProperty("RUN_WIDGET_SCREENSHOT", "false")
+            systemProperty "WIDGET_SCREENSHOT_WIDTH", System.getProperty("WIDGET_SCREENSHOT_WIDTH", "")
+        }
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+    testImplementation "org.robolectric:robolectric:4.13"
+}

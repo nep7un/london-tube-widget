@@ -1,0 +1,6 @@
+<resources>
+    <color name="widget_background">#050505</color>
+    <color name="widget_text">#FB7C00</color>
+    <color name="widget_muted">#8A450E</color>
+    <color name="tube_red">#E32017</color>
+</resources>
